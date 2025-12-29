@@ -1,14 +1,14 @@
-import { Button } from "./components/ui/button"
+import React from "react"
+import Dashboard from "./pages/Dashboard"
+import { Route, Routes } from "react-router-dom"
+import HighRiskDeliveryModal from "./pages/HighRiskDeliveryModal"
 
-
-function App() {
-
+export default function App() {
   return (
-    <div className="App">
-      rgtr
-      <Button>Click me</Button>
-    </div>
+    <Routes>
+      <Route path="/" element={<Dashboard />} />
+      <Route path="/delivery/:deliveryId" element={<HighRiskDeliveryModal />} />
+      {/* <Route path="*" element={<NotFound />} /> */}
+    </Routes>
   )
 }
-
-export default App
